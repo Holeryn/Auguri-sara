@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auguri Sara</title>
+<meta name="claude:search" content="Un sito di auguri festoso per la laurea di Sara: titolo grande, foto con la sorella, elenco degli amici e un pulsante che porta a una galleria di ricordi con foto alternate a destra e sinistra e testi accanto. Alla fine un pulsante Regalo apre una finta pagina di errore per scherzo, poi la pagina del regalo vero. Coriandoli colorati su sfondo rosso laurea, simile a un biglietto di auguri digitale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#c8102e,#7a0a1c);--ink:#fff8ef;--gold:#ffc83d;--pink:#ff7eb6;--teal:#2ee6c5;--card:light-dark(#fff8ef,#2a0a10);--cink:light-dark(#3a0610,#fff8ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:48px 16px 56px;text-align:center}
+@media(max-width:600px){main{padding:28px 16px 40px;gap:22px}.view{gap:22px}.go{width:100%;justify-content:center}}
+.view{display:none;flex-direction:column;align-items:center;gap:28px;width:100%;max-width:720px}
+.view.on{display:flex}
+.kicker{font-weight:800;font-size:18px;color:var(--gold);margin:0 0 6px}
+h1{font-size:clamp(44px,12vw,104px);text-shadow:4px 4px 0 #6b0716}
+</style>
+<main>
+<section class="view on" id="home">
+  <header>
+    <p class="kicker">Per la tua laurea</p>
+    <h1>Auguri Sara</h1>
+  </header>
+
+<style>
+.photo{position:relative;width:min(100%,460px);aspect-ratio:4/5;background:var(--card);padding:14px 14px 56px;border-radius:6px;box-shadow:0 18px 40px rgba(40,0,8,.45);transform:rotate(-2deg)}
+.photo img,.photo .ph{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
+.photo .ph{display:none;place-items:center;align-content:center;gap:6px;background:repeating-linear-gradient(45deg,#ffe9ef,#ffe9ef 14px,#fff3d6 14px,#fff3d6 28px);color:#7a0a1c;font-weight:700;padding:20px}
+.photo .ph b{font-family:Shrikhand,serif;font-weight:400;font-size:26px}
+.photo.missing img{display:none}.photo.missing .ph{display:grid}
+.photo figcaption{position:absolute;left:0;right:0;bottom:14px;color:var(--cink);font-weight:800;font-size:17px}
+.laurel{position:absolute;top:-26px;right:-8px;width:clamp(64px,18vw,84px);transform:rotate(14deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+</style>
+  <figure class="photo" id="photo" style="margin:0">
+    <img src="start.jpeg" alt="Sara con sua sorella" onerror="this.parentElement.classList.add('missing')">
+    <div class="ph"><b>start.jpeg</b>Qui andrà la foto di Sara con la sorella</div>
+    <figcaption>Sara &amp; sorella</figcaption>
+    <svg class="laurel" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="#2f9e5b">
+        <path d="M50 88C26 80 14 58 18 30" fill="none" stroke="#2f9e5b" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50 88C74 80 86 58 82 30" fill="none" stroke="#2f9e5b" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="16" cy="38" rx="6" ry="11" transform="rotate(-20 16 38)"/>
+        <ellipse cx="18" cy="56" rx="6" ry="11" transform="rotate(-45 18 56)"/>
+        <ellipse cx="28" cy="72" rx="6" ry="11" transform="rotate(-65 28 72)"/>
+        <ellipse cx="84" cy="38" rx="6" ry="11" transform="rotate(20 84 38)"/>
+        <ellipse cx="82" cy="56" rx="6" ry="11" transform="rotate(45 82 56)"/>
+        <ellipse cx="72" cy="72" rx="6" ry="11" transform="rotate(65 72 72)"/>
+      </g>
+      <circle cx="50" cy="88" r="7" fill="#ffc83d"/>
+    </svg>
+  </figure>
+
+<style>
+.from h2{font-size:clamp(26px,5vw,34px);color:var(--gold);margin-bottom:14px}
+.friends{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.friends li{padding:8px 18px;border-radius:999px;font-weight:800;font-size:18px;color:#3a0610}
+.note{font-size:13px;opacity:.75;margin:12px 0 0}
+</style>
+  <section class="from">
+    <h2>Da parte di</h2>
+    <ul class="friends" id="friends"></ul>
+  </section>
+
+<style>
+.go{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:14px 34px;border:0;border-radius:999px;background:var(--gold);color:#3a0610;font:800 20px Nunito,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 #b8860b;transition:transform .15s,box-shadow .15s;animation:pulse 2.4s ease-in-out infinite}
+.go:hover{transform:translateY(-2px);box-shadow:0 8px 0 #b8860b}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #b8860b}
+.go:focus-visible{outline:4px solid var(--teal);outline-offset:4px}
+@keyframes pulse{50%{scale:1.05}}
+</style>
+  <a class="go" href="#galleria">Inizia il viaggio <span aria-hidden="true">→</span></a>
+</section>
+
+<style>
+#galleria{max-width:1100px;gap:0}
+#galleria>header{padding:8px 0 36px}
+#galleria h1{font-size:clamp(40px,9vw,72px)}
+.sub{font-size:19px;margin:10px 0 0;opacity:.9}
+.trip{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:56px;position:relative}
+.trip::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:4px dashed rgba(255,200,61,.55);translate:-2px 0}
+.stop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;position:relative;opacity:0;transition:opacity .7s,transform .7s}
+.stop .pic{order:2;transform:rotate(2deg)}.stop .txt{order:1;text-align:right}
+.stop:nth-child(even) .pic{order:1;transform:rotate(-2deg)}.stop:nth-child(even) .txt{order:2;text-align:left}
+.stop:nth-child(odd){transform:translateX(60px)}.stop:nth-child(even){transform:translateX(-60px)}
+.stop.in{opacity:1;transform:none}
+.stop::after{content:attr(data-n);position:absolute;left:50%;top:50%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#3a0610;font:800 17px/44px Nunito,sans-serif;text-align:center;box-shadow:0 0 0 5px var(--bg);z-index:2}
+.pic{margin:0;justify-self:center;width:fit-content;max-width:100%;background:var(--card);padding:12px 12px 14px;border-radius:6px;box-shadow:0 14px 32px rgba(40,0,8,.45)}
+.pic img{display:block;max-width:100%;width:auto;height:auto;max-height:75vh;border-radius:3px}
+.pic.missing{width:100%}
+.pic .ph{display:none;aspect-ratio:4/3;place-items:center;border-radius:3px;background:repeating-linear-gradient(45deg,#ffe9ef,#ffe9ef 14px,#fff3d6 14px,#fff3d6 28px);color:#7a0a1c;font:400 24px Shrikhand,serif}
+.pic.missing img{display:none}.pic.missing .ph{display:grid}
+.txt{background:light-dark(#a30c25,#4a0612);border:2px dashed rgba(255,248,239,.45);border-radius:14px;padding:20px 22px;min-height:140px}
+.txt h3{margin:0 0 6px;font:400 24px/1.15 Shrikhand,serif;color:var(--gold)}
+.txt p{margin:0;font-size:17px}
+.end{padding:56px 0 8px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.end h2{font-size:clamp(32px,7vw,52px)}
+.back{color:var(--ink);font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:700px){
+  .trip{gap:44px}.trip::before{display:none}
+  .stop,.stop:nth-child(odd),.stop:nth-child(even){grid-template-columns:minmax(0,1fr);gap:16px;transform:translateY(40px)}
+  .stop.in{transform:none}
+  .stop .pic,.stop:nth-child(even) .pic{order:1}
+  .stop .txt,.stop:nth-child(even) .txt{order:2;text-align:left}
+  .stop::after{left:auto;right:6px;top:-14px;translate:none}
+}
+</style>
+<section class="view" id="galleria">
+  <header>
+    <h1>Il viaggio</h1>
+    <p class="sub">Un po' di ricordi, una foto alla volta</p>
+  </header>
+  <ol class="trip" id="trip"></ol>
+  <div class="end">
+    <h2>Ok il sito.<br>Ma qualcosa di concreto?</h2>
+    <a class="go" href="#errore">Regalo <span aria-hidden="true">→</span></a>
+    <a class="back" href="#">← Torna all'inizio</a>
+  </div>
+</section>
+
+<style>
+body[data-view=errore]{background:light-dark(#f4f4f5,#1b1c1f);color:light-dark(#2b2d31,#e3e4e8)}
+body[data-view=errore] #confetti{display:none}
+#errore{max-width:620px;text-align:left;align-items:stretch;gap:18px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.err-ico{width:72px;height:72px}
+#errore h1{font:700 clamp(26px,6vw,34px)/1.15 system-ui,sans-serif;text-shadow:none;color:inherit}
+#errore p{margin:0;font-size:16px;opacity:.85}
+.err-code{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;opacity:.6}
+.err-box{border-left:3px solid #d93025;padding:10px 14px;background:light-dark(#fff,#26272b);border-radius:4px;font-size:15px}
+.err-box ul{margin:6px 0 0;padding-left:20px}
+.err-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.err-btn{min-height:44px;padding:10px 20px;border:0;border-radius:6px;background:#1a73e8;color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer}
+.err-link{color:#1a73e8;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.err-msg{font-size:14px;color:#d93025;min-height:20px}
+</style>
+<section class="view" id="errore">
+  <svg class="err-ico" viewBox="0 0 72 72" aria-hidden="true">
+    <rect x="10" y="22" width="52" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="4" opacity=".55"/>
+    <path d="M6 22h60M36 22v40" stroke="currentColor" stroke-width="4" opacity=".55"/>
+    <path d="M36 22c-8-12-20-10-16-2 3 5 16 2 16 2zm0 0c8-12 20-10 16-2-3 5-16 2-16 2z" fill="none" stroke="currentColor" stroke-width="4" opacity=".55"/>
+    <circle cx="58" cy="58" r="12" fill="#d93025"/><path d="M58 51v9m0 4v1" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <h1>Impossibile caricare il regalo</h1>
+  <p>Il server dei regali non ha risposto in tempo. Il pacco potrebbe essere stato spostato, incartato male o mai ordinato.</p>
+  <div class="err-box">
+    Prova a:
+    <ul>
+      <li>controllare la connessione</li>
+      <li>controllare che il regalo esista davvero</li>
+      <li>chiedere spiegazioni agli amici</li>
+    </ul>
+  </div>
+  <p class="err-code">ERR_REGALO_NOT_FOUND · codice 404</p>
+  <div class="err-actions">
+    <button class="err-btn" id="reload" type="button">Ricarica</button>
+    <a class="err-link" href="#scherzo">In caso di errori clicca qua</a>
+  </div>
+  <p class="err-msg" id="errmsg" aria-live="polite"></p>
+</section>
+
+<style>
+#scherzo h1{font-size:clamp(44px,10vw,88px)}
+#scherzo .sub{font-size:20px}
+</style>
+<section class="view" id="scherzo">
+  <h1>Ci hai creduto davvero?</h1>
+  <a class="go" href="#regalo">Regalo (Però mo veramente) <span aria-hidden="true">→</span></a>
+</section>
+
+<style>
+.gift{width:min(70vw,260px);animation:wiggle 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wiggle{0%,70%,100%{rotate:0deg}75%{rotate:-6deg}80%{rotate:6deg}85%{rotate:-4deg}90%{rotate:3deg}}
+#regalo h1{font-size:clamp(44px,10vw,88px)}
+.gift-txt{background:light-dark(#a30c25,#4a0612);border:2px dashed rgba(255,248,239,.45);border-radius:14px;padding:20px 22px;max-width:34em;font-size:18px}
+</style>
+<section class="view" id="regalo">
+  <svg class="gift" viewBox="0 0 200 200" aria-hidden="true">
+    <rect x="30" y="86" width="140" height="100" rx="6" fill="#ffc83d"/>
+    <rect x="22" y="62" width="156" height="32" rx="6" fill="#ffd96b"/>
+    <rect x="88" y="62" width="24" height="124" fill="#2ee6c5"/>
+    <path d="M100 62c-20-34-56-30-46-8 6 13 46 8 46 8zm0 0c20-34 56-30 46-8-6 13-46 8-46 8z" fill="#2ee6c5"/>
+    <circle cx="100" cy="60" r="9" fill="#1fbfa3"/>
+  </svg>
+  <h1>Il regalo</h1>
+  <div class="gift-txt">Qui ci sarà il regalo vero. Lo completiamo insieme.</div>
+  <a class="back" href="#">← Torna all'inizio</a>
+</section>
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+/* ===== GALLERIA: scrivi qui titolo e testo per ogni foto ===== */
+  const fotoViaggio = [
+      { file: "-1.jpeg", titolo: "Le tue passioni", testo: "l'alcol, le dipendenze, i tuoi amici e Niccolò." },
+      { file: "0.jpg",   titolo: "Egitto", testo: "Qui credevi di essere una faraona (\"Ci sono anche io\" , Andrea) " },
+      { file: "1.jpg",   titolo: "Separati alla nascita", testo: "Se dico che siamo stupendi, sono presuntuoso?." },
+      { file: "2.jpg",   titolo: "Il sangue", testo: "Un legame codificato dal DNA. (Andrea vuole farmi scrivere una frase che faccia paura [essendo noi a camorra], \"Buhhhh\")" },
+  { file: "3.jpeg",  titolo: "Tu", testo: "Insomma sei tu." },
+      { file: "4.jpg",   titolo: "Ma come eravamo piccoli", testo: "Si è passato solo un anno..." },
+  { file: "5.jpg",   titolo: "h tagliato", testo: "Forse qui abbiamo passato troppo tempo." },
+  { file: "6.jpg",   titolo: "Dipartimento di biologia", testo: "Sei di una specie rara." },
+  { file: "7.jpg",   titolo: "Area 51", testo: "Chi dimentica è complice." },
+      { file: "8.jpg",   titolo: "Rockstar", testo: "\"Sono una rockstar, rockstarrrrrrrrrr.\" , Sara Biondo" },
+  { file: "9.jpg",   titolo: "Stai piangendo?", testo: "Noi si." }
+];
+/* ============================================================== */
+{
+  const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  document.getElementById("trip").innerHTML = fotoViaggio.map((f, i) => `
+    <li class="stop" data-n="${i + 1}">
+      <figure class="pic">
+        <img src="${esc(f.file)}" alt="${esc(f.titolo)}" loading="lazy" onerror="this.parentElement.classList.add('missing')">
+        <div class="ph">${esc(f.file)}</div>
+      </figure>
+      <div class="txt"><h3>${esc(f.titolo)}</h3><p>${esc(f.testo)}</p></div>
+    </li>`).join("");
+  const stops = document.querySelectorAll(".stop");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    stops.forEach(el => io.observe(el));
+  } else stops.forEach(el => el.classList.add("in"));
+}
+{
+    const friends = ["I Francesco", "Andrea", "Lorenzo", "Lele", "Caterina", "Giulia"];
+  const tints = ["#ffc83d", "#ff7eb6", "#2ee6c5", "#9fd3ff", "#ffffff"];
+  document.getElementById("friends").innerHTML = friends
+    .map((n, i) => `<li style="background:${tints[i % tints.length]}">${n.replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";")}</li>`)
+    .join("");
+
+  const show = () => {
+    const h = location.hash.slice(1);
+    const id = ["galleria", "errore", "scherzo", "regalo"].includes(h) ? h : "home";
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id));
+    document.body.dataset.view = id;
+    scrollTo(0, 0);
+  };
+  addEventListener("hashchange", show);
+  const msgs = ["Ricarica non riuscita. Il regalo continua a non esistere.", "Ancora niente. Hai provato a spegnere e riaccendere?", "Errore persistente. Forse è il caso di cliccare l'altro link."];
+  let tries = 0;
+  document.getElementById("reload").addEventListener("click", () => {
+    const m = document.getElementById("errmsg");
+    m.textContent = "Caricamento…";
+    setTimeout(() => { m.textContent = msgs[Math.min(tries++, msgs.length - 1)]; }, 700);
+  });
+  show();
+
+  const cv = document.getElementById("confetti");
+  const ctx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cols = ["#ffc83d", "#ff7eb6", "#2ee6c5", "#ffffff", "#9fd3ff"];
+  let W = 0, H = 0, bits = [];
+  const size = () => {
+    const d = devicePixelRatio || 1;
+    W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  };
+  const make = top => ({
+    x: Math.random() * W,
+    y: top ? -20 : Math.random() * H,
+    w: 6 + Math.random() * 6,
+    h: 10 + Math.random() * 8,
+    r: Math.random() * 6.28,
+    vr: (Math.random() - 0.5) * 0.15,
+    vy: 0.8 + Math.random() * 1.6,
+    sway: Math.random() * 6.28,
+    c: cols[(Math.random() * cols.length) | 0]
+  });
+  size();
+  addEventListener("resize", size);
+  const count = Math.min(140, Math.round(W / 8));
+  for (let i = 0; i < count; i++) bits.push(make(false));
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    for (const b of bits) {
+      if (!still) {
+        b.y += b.vy; b.r += b.vr; b.sway += 0.02;
+        b.x += Math.sin(b.sway) * 0.6;
+        if (b.y > H + 20) Object.assign(b, make(true));
+      }
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.r);
+      ctx.fillStyle = b.c;
+      ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.r)));
+      ctx.restore();
+    }
+    if (!still) requestAnimationFrame(draw);
+  };
+  draw();
+}
+</script>
+</body>
+</html>
