@@ -239,7 +239,7 @@ const fotoViaggio = [
   } else stops.forEach(el => el.classList.add("in"));
 }
 {
-    const friends = ["I Francesco", "Andrea", "Lorybra2004", "Caterina", "Lele","Giulia"];
+    const friends = ["I Francesco", "Andrea", "Lorybra2004", "Caterina", "Lele","Giulia","Stephen Hawking","Edward Witten","Piero Caldirola"];
   const tints = ["#ffc83d", "#ff7eb6", "#2ee6c5", "#9fd3ff", "#ffffff"];
   document.getElementById("friends").innerHTML = friends
     .map((n, i) => `<li style="background:${tints[i % tints.length]}">${n.replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";")}</li>`)
