@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auguri Sara</title>
-<meta name="claude:search" content="Un sito di auguri festoso per la laurea di Sara: titolo grande, foto con la sorella, elenco degli amici e un pulsante che porta a una galleria di ricordi con foto alternate a destra e sinistra e testi accanto. Alla fine un pulsante Regalo apre una finta pagina di errore per scherzo, poi la pagina del regalo vero. Coriandoli colorati su sfondo rosso laurea, simile a un biglietto di auguri digitale.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -37,12 +36,12 @@ h1{font-size:clamp(44px,12vw,104px);text-shadow:4px 4px 0 #6b0716}
   </header>
 
 <style>
-.photo{position:relative;width:min(100%,460px);aspect-ratio:4/5;background:var(--card);padding:14px 14px 56px;border-radius:6px;box-shadow:0 18px 40px rgba(40,0,8,.45);transform:rotate(-2deg)}
-.photo img,.photo .ph{width:100%;height:100%;object-fit:cover;border-radius:3px;display:block}
+.photo{position:relative;width:min(100%,460px);background:var(--card);padding:14px 14px 12px;border-radius:6px;box-shadow:0 18px 40px rgba(40,0,8,.45);transform:rotate(-2deg)}
+.photo img,.photo .ph{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:3px;display:block}
 .photo .ph{display:none;place-items:center;align-content:center;gap:6px;background:repeating-linear-gradient(45deg,#ffe9ef,#ffe9ef 14px,#fff3d6 14px,#fff3d6 28px);color:#7a0a1c;font-weight:700;padding:20px}
 .photo .ph b{font-family:Shrikhand,serif;font-weight:400;font-size:26px}
 .photo.missing img{display:none}.photo.missing .ph{display:grid}
-.photo figcaption{position:absolute;left:0;right:0;bottom:14px;color:var(--cink);font-weight:800;font-size:17px}
+.photo figcaption{padding:12px 4px 2px;color:var(--cink);font-weight:800;font-size:clamp(14px,4.2vw,17px);line-height:1.3;overflow-wrap:anywhere}
 .laurel{position:absolute;top:-26px;right:-8px;width:clamp(64px,18vw,84px);transform:rotate(14deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
 </style>
   <figure class="photo" id="photo" style="margin:0">
@@ -68,7 +67,6 @@ h1{font-size:clamp(44px,12vw,104px);text-shadow:4px 4px 0 #6b0716}
 .from h2{font-size:clamp(26px,5vw,34px);color:var(--gold);margin-bottom:14px}
 .friends{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .friends li{padding:8px 18px;border-radius:999px;font-weight:800;font-size:18px;color:#3a0610}
-.note{font-size:13px;opacity:.75;margin:12px 0 0}
 </style>
   <section class="from">
     <h2>Da parte di</h2>
@@ -173,7 +171,6 @@ body[data-view=errore] #confetti{display:none}
 
 <style>
 #scherzo h1{font-size:clamp(44px,10vw,88px)}
-#scherzo .sub{font-size:20px}
 </style>
 <section class="view" id="scherzo">
   <h1>Ci hai creduto davvero?</h1>
@@ -184,7 +181,19 @@ body[data-view=errore] #confetti{display:none}
 .gift{width:min(70vw,260px);animation:wiggle 2.6s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes wiggle{0%,70%,100%{rotate:0deg}75%{rotate:-6deg}80%{rotate:6deg}85%{rotate:-4deg}90%{rotate:3deg}}
 #regalo h1{font-size:clamp(44px,10vw,88px)}
-.gift-txt{background:light-dark(#a30c25,#4a0612);border:2px dashed rgba(255,248,239,.45);border-radius:14px;padding:20px 22px;max-width:34em;font-size:18px}
+.ask{width:100%;display:flex;flex-direction:column;align-items:center}
+.ask h2{font-size:clamp(28px,6vw,42px);color:var(--gold);margin-bottom:20px}
+.faces{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%}
+.face{border-radius:14px;padding:6px;background:var(--card);transition:transform .12s,box-shadow .12s,opacity .3s}
+.face img,.face .ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:10px}
+.face .ph{display:none;place-items:center;background:#ffe9ef;color:#7a0a1c;font-weight:800;font-size:13px}
+.face.missing img{display:none}.face.missing .ph{display:grid}
+.faces.spin .face{opacity:.45}
+.faces .face.hit{opacity:1;transform:scale(1.07);box-shadow:0 0 0 5px var(--gold),0 10px 30px rgba(40,0,8,.5)}
+.faces .face.win{opacity:1;transform:scale(1.1);box-shadow:0 0 0 6px var(--gold),0 0 0 12px rgba(255,200,61,.35),0 12px 34px rgba(40,0,8,.5)}
+.faces.done .face:not(.win){opacity:.35}
+.pick{margin-top:26px}
+@media(max-width:600px){.faces{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:340px}}
 </style>
 <section class="view" id="regalo">
   <svg class="gift" viewBox="0 0 200 200" aria-hidden="true">
@@ -195,7 +204,11 @@ body[data-view=errore] #confetti{display:none}
     <circle cx="100" cy="60" r="9" fill="#1fbfa3"/>
   </svg>
   <h1>Il regalo</h1>
-  <div class="gift-txt">Qui ci sarà il regalo vero. Lo completiamo insieme.</div>
+  <section class="ask">
+    <h2>Chiedi ad uno di loro</h2>
+    <ul class="faces" id="faces"></ul>
+    <button class="go pick" id="pick" type="button">Non sai chi scegliere? Scegli casualmente</button>
+  </section>
   <a class="back" href="#">← Torna all'inizio</a>
 </section>
 </main>
@@ -203,7 +216,6 @@ body[data-view=errore] #confetti{display:none}
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script>
-/* ===== GALLERIA: scrivi qui titolo e testo per ogni foto ===== */
 const fotoViaggio = [
   { file: "-1.jpeg", titolo: "Le tue passioni", testo: "l'alcol, le dipendenze, i tuoi amici e Niccolò." },
   { file: "0.jpg",   titolo: "Egitto", testo: "Qui credevi di essere una faraona (\"Ci sono anche io\" , Andrea) " },
@@ -219,7 +231,6 @@ const fotoViaggio = [
   { file: "8.jpg",   titolo: "Rockstar", testo: "\"Sono una rockstar, rockstarrrrrrrrrr.\" , Sara Biondo" },
   { file: "9.jpg",   titolo: "Stai piangendo?", testo: "Noi si." }
 ];
-/* ============================================================== */
 {
   const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   document.getElementById("trip").innerHTML = fotoViaggio.map((f, i) => `
@@ -239,7 +250,7 @@ const fotoViaggio = [
   } else stops.forEach(el => el.classList.add("in"));
 }
 {
-    const friends = ["I Francesco", "Andrea", "Lorybra2004", "Caterina", "Lele","Giulia","Stephen Hawking","Edward Witten","Piero Caldirola"];
+  const friends = ["I Francesco", "Andrea", "Lorybra2004", "Caterina", "Lele","Giulia","Stephen Hawking","Edward Witten","Piero Caldirola"];
   const tints = ["#ffc83d", "#ff7eb6", "#2ee6c5", "#9fd3ff", "#ffffff"];
   document.getElementById("friends").innerHTML = friends
     .map((n, i) => `<li style="background:${tints[i % tints.length]}">${n.replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";")}</li>`)
@@ -261,6 +272,40 @@ const fotoViaggio = [
     setTimeout(() => { m.textContent = msgs[Math.min(tries++, msgs.length - 1)]; }, 700);
   });
   show();
+
+  const volti = ["Lorenzo.jpeg", "Andrea.jpeg", "Francescoesp.jpeg", "me.jpg"];
+  const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  const faces = document.getElementById("faces");
+  faces.innerHTML = volti.map(f => `
+    <li class="face"><img src="${esc(f)}" alt="" onerror="this.parentElement.classList.add('missing')"><div class="ph">${esc(f)}</div></li>`).join("");
+  const cards = [...faces.children];
+  const pick = document.getElementById("pick");
+  let busy = false;
+  pick.addEventListener("click", () => {
+    if (busy) return;
+    busy = true;
+    cards.forEach(c => c.classList.remove("hit", "win"));
+    faces.classList.remove("done");
+    const target = Math.floor(Math.random() * cards.length);
+    const steps = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : cards.length * 3 + target;
+    let i = 0;
+    faces.classList.add("spin");
+    const tick = () => {
+      cards.forEach(c => c.classList.remove("hit"));
+      if (i >= steps) {
+        faces.classList.remove("spin");
+        faces.classList.add("done");
+        cards[target].classList.add("win");
+        pick.textContent = "Riprova";
+        busy = false;
+        return;
+      }
+      cards[i % cards.length].classList.add("hit");
+      i++;
+      setTimeout(tick, 70 + 260 * (i / steps) ** 2.2);
+    };
+    tick();
+  });
 
   const cv = document.getElementById("confetti");
   const ctx = cv.getContext("2d");
